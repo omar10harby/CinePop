@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', 'Inter', sans-serif;
+
+  /* Theme agnostic variables */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-hover: var(--bg-surface-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-medium: var(--border-medium);
+  --color-gradient-from: var(--gradient-from);
+  --color-gradient-via: var(--gradient-via);
+  --color-gradient-to: var(--gradient-to);
+
+  /* Text variables */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
+@layer base {
+  :root {
+    /* --- Light Mode (Sky Blue Background + Brown Text) --- */
+    --primary: #0284c7;
+    /* لبني صريح (Sky-600) */
+    --primary-light: #0ea5e9;
+    /* لبني أفتح للهوفر */
+
+    /* خلفية تميل للبني الفاتح جداً لتعزيز التباين مع اللبني */
+    --bg-base: #f0f9ff;
+    /* لبني فاتح جداً (Sky-50) كأرضية */
+    --bg-surface: #ffffff;
+    /* أبيض صافي للكروت عشان تنطق */
+    --bg-surface-hover: #e0f2fe;
+    /* هوفر لبني فاتح */
+
+    /* حدود بنية خفيفة جداً */
+    --border-subtle: #e7e5e4;
+    --border-medium: #d6d3d1;
+
+    /* جريدينت يخلي السما واضحة في الخلفية */
+    --gradient-from: #ffffff;
+    /* بيبدأ بأبيض من فوق */
+    --gradient-via: #bae6fd;
+    /* بيقلب لبني سماوي واضح في النص (Sky-200) */
+    --gradient-to: #7dd3fc;
+    /* بينتهي بلبني أعمق شوية (Sky-300) */
+
+    /* نصوص بنية (Coffee & Earth tones) */
+    --text-primary: #3c2a21;
+    /* بني شوكولاتة غامق جداً */
+    --text-secondary: #5f4339;
+    /* بني متوسط */
+    --text-muted: #8d6e63;
+    /* بني فاتح */
+  }
+
+  .dark {
+    /* --- Dark Mode (Netflix Style) --- */
+    --primary: #e50914;
+    --primary-light: #ff1f1f;
+    --bg-base: #000000;
+    --bg-surface: #0a0000;
+    --bg-surface-hover: #1f0000;
+    --border-subtle: #2d0505;
+    --border-medium: #450a0a;
+    --gradient-from: #000000;
+    --gradient-via: #1a0000;
+    --gradient-to: #450a0a;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+  }
+
+  body {
+    @apply bg-gradient-to-b from-gradient-from via-gradient-via to-gradient-to bg-fixed text-text-primary antialiased overflow-x-hidden min-h-screen transition-colors duration-300;
+  }
+}
+
+/* ===== Swiper Overrides ===== */
+:root {
+  --slider-px: 1rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --slider-px: 2rem;
+  }
+}
+
+.swiper-slide {
+  width: auto !important;
+  height: auto !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  display: none !important;
+}
