@@ -60,7 +60,7 @@ const CastSlider = ({ cast }) => {
                                     src={
                                         person.profile_path
                                             ? `${imageBaseUrl}w185${person.profile_path}`
-                                            : 'https://via.placeholder.com/185x278?text=No+Photo'
+                                            : `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='185' height='278' viewBox='0 0 185 278'%3E%3Crect fill='%23374151' width='185' height='278'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='14' font-family='sans-serif'%3ENo Photo%3C/text%3E%3C/svg%3E`
                                     }
                                     alt={person.name}
                                     className="w-full h-full object-cover"

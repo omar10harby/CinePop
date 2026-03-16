@@ -8,8 +8,7 @@ const loadWatchlistFromStorage = () => {
             return [];
         }
         return JSON.parse(serializedState);
-    } catch (err) {
-        console.error('Could not load watchlist from localStorage', err);
+    } catch {
         return [];
     }
 };
@@ -19,8 +18,8 @@ const saveWatchlistToStorage = (state) => {
     try {
         const serializedState = JSON.stringify(state);
         localStorage.setItem('cinevault_watchlist', serializedState);
-    } catch (err) {
-        console.error('Could not save watchlist to localStorage', err);
+    } catch {
+        // Silently fail - localStorage may be unavailable
     }
 };
 
