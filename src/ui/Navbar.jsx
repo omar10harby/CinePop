@@ -91,6 +91,7 @@ const Navbar = () => {
                         <button
                             className="md:hidden hover:text-primary transition-colors focus:outline-none"
                             onClick={() => setIsMobileMenuOpen(true)}
+                            aria-label="Open navigation menu"
                         >
                             <Menu size={24} />
                         </button>
@@ -124,6 +125,7 @@ const Navbar = () => {
                     <button
                         onClick={() => setIsMobileMenuOpen(false)}
                         className="text-text-muted hover:text-primary transition-colors focus:outline-none"
+                        aria-label="Close navigation menu"
                     >
                         <X size={22} />
                     </button>

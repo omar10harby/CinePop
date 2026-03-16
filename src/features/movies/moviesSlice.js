@@ -81,6 +81,8 @@ const initialState = {
     movieDetailsError: null,
     // Discover / Browse
     genres: [],
+    genresStatus: 'idle',
+    genresError: null,
     discoverResults: [],
     discoverPage: 1,
     discoverTotalPages: 1,
@@ -135,8 +137,16 @@ const moviesSlice = createSlice({
                 state.movieDetailsError = action.payload;
             })
             // ── Genres ──
+            .addCase(fetchGenres.pending, (state) => {
+                state.genresStatus = 'loading';
+            })
             .addCase(fetchGenres.fulfilled, (state, action) => {
+                state.genresStatus = 'succeeded';
                 state.genres = action.payload;
+            })
+            .addCase(fetchGenres.rejected, (state, action) => {
+                state.genresStatus = 'failed';
+                state.genresError = action.payload;
             })
             // ── Discover ──
             .addCase(fetchDiscoverMovies.pending, (state) => {
